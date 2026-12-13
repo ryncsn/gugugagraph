@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Matte carbon / Tektronix oscilloscope / Linux console palette */
+    --bg-canvas: #0a0b0c;
+    --bg-surface: #0f1113;
+    --bg-header: #131619;
+    --bg-inset: #08090a;
+    --border-hair: #23272d;
+    --border-strong: #343a43;
+
+    --ink-primary: #e2e2dc;
+    --ink-secondary: #8c929b;
+    --ink-muted: #565c66;
+
+    /* Hardware phosphor signal spectrum */
+    --phosphor-green: #4ade80;
+    --phosphor-amber: #f59e0b;
+    --phosphor-orange: #f97316;
+    --phosphor-red: #ef4444;
+    --phosphor-ice: #38bdf8;
+    --phosphor-steel: #94a3b8;
+  }
+
+  body {
+    font-family: var(--font-mono);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    /* Crisp technical graph paper dot-matrix — subtle, matte, zero neon */
+    background-image: radial-gradient(rgba(160, 170, 185, 0.08) 1px, transparent 0);
+    background-size: 20px 20px;
+    overflow-x: hidden;
+  }
+
+  .font-prose {
+    font-family: var(--font-sans);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural 1px-ruled kernel instrument panel */
+.k-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hair);
+}
+
+.k-panel-bar {
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-hair);
+}
+
+.k-inset {
+  background: var(--bg-inset);
+  border: 1px solid #1b1e23;
+}
+
+/* Tactile hardware keycap style for keyboard shortcuts */
+.k-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  min-width: 16px;
+  height: 15px;
+  font-size: 9px;
+  line-height: 1;
+  color: #9ca3af;
+  background: #171a1f;
+  border: 1px solid #2e333c;
+  border-bottom-width: 2px;
+}
+
+/* Crisp hardware signal flash on aging sweep (no soft SaaS glow) */
+@keyframes agingPulseBorder {
+  0% {
+    border-color: #4ade80;
+    background-color: rgba(74, 222, 128, 0.07);
+  }
+  100% {
+    border-color: var(--border-hair);
+    background-color: var(--bg-surface);
+  }
+}
+
+.animate-aging-flash {
+  animation: agingPulseBorder 0.55s ease-out;
+}
+
+@keyframes hitBlink {
+  0% {
+    outline: 1px solid #4ade80;
+    background-color: rgba(74, 222, 128, 0.22);
+  }
+  100% {
+    outline: 1px solid transparent;
+  }
+}
+
+.animate-hit-pulse {
+  animation: hitBlink 0.28s linear;
+}
+
+@keyframes promoteStep {
+  0% {
+    outline: 1px solid #f59e0b;
+    transform: translateY(-2px);
+  }
+  100% {
+    outline: 1px solid transparent;
+    transform: translateY(0);
+  }
+}
+
+.animate-promote-pulse {
+  animation: promoteStep 0.34s steps(3, end);
+}
+
+/* Physical RAM PFN hardware bus flink animations (crisp LED/phosphor spike, zero soft blur) */
+@keyframes ramFlinkHit {
+  0% {
+    background-color: #bbf7d0;
+    box-shadow: inset 0 0 0 1px #4ade80;
+    opacity: 1;
+  }
+  45% {
+    background-color: #4ade80;
+    opacity: 0.92;
+  }
+  100% {
+    background-color: #4ade80;
+    opacity: 0;
+  }
+}
+
+@keyframes ramFlinkPromote {
+  0% {
+    background-color: #fef08a;
+    box-shadow: inset 0 0 0 1px #f59e0b;
+    opacity: 1;
+  }
+  45% {
+    background-color: #f59e0b;
+    opacity: 0.95;
+  }
+  100% {
+    background-color: #f59e0b;
+    opacity: 0;
+  }
+}
+
+@keyframes ramFlinkPte {
+  0% {
+    background-color: #e0f2fe;
+    box-shadow: inset 0 0 0 1px #38bdf8;
+    opacity: 1;
+  }
+  45% {
+    background-color: #38bdf8;
+    opacity: 0.92;
+  }
+  100% {
+    background-color: #38bdf8;
+    opacity: 0;
+  }
+}
+
+@keyframes ramFlinkRefault {
+  0% {
+    background-color: #ffedd5;
+    box-shadow: inset 0 0 0 1px #fb923c;
+    opacity: 1;
+  }
+  45% {
+    background-color: #fb923c;
+    opacity: 0.95;
+  }
+  100% {
+    background-color: #fb923c;
+    opacity: 0;
+  }
+}
+
+@keyframes ramFlinkMiss {
+  0% {
+    background-color: #fecaca;
+    box-shadow: inset 0 0 0 1px #ef4444;
+    opacity: 1;
+  }
+  45% {
+    background-color: #ef4444;
+    opacity: 0.95;
+  }
+  100% {
+    background-color: #ef4444;
+    opacity: 0;
+  }
+}
+
+.ram-flink-hit {
+  animation: ramFlinkHit 0.42s ease-out forwards;
+}
+
+.ram-flink-promote {
+  animation: ramFlinkPromote 0.48s ease-out forwards;
+}
+
+.ram-flink-pte {
+  animation: ramFlinkPte 0.42s ease-out forwards;
+}
+
+.ram-flink-refault {
+  animation: ramFlinkRefault 0.5s ease-out forwards;
+}
+
+.ram-flink-miss {
+  animation: ramFlinkMiss 0.5s ease-out forwards;
+}
+
+/* Smooth panel fade-in + oscilloscope crossfade & phosphor sweep on Benchmark Matrix flips */
+@keyframes panelFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes matrixMetricReveal {
+  0% {
+    opacity: 0.08;
+    transform: translateY(3px);
+    filter: saturate(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: saturate(1);
+  }
+}
+
+@keyframes matrixSweepGradient {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes matrixAutoProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.panel-fade-in {
+  animation: panelFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.matrix-metric-reveal {
+  animation: matrixMetricReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.matrix-sweep-overlay {
+  animation: matrixSweepGradient 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.matrix-auto-bar {
+  transform-origin: left center;
+  animation: matrixAutoProgress 5s linear forwards;
+}
+
+/* Minimal technical scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0b0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #282d35;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4450;
+}
